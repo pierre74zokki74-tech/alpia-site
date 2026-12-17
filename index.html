@@ -152,6 +152,16 @@
   .etape h3 { font-size: 23px; letter-spacing: -.02em; font-weight: 600; color: var(--profond); margin-bottom: 8px; }
   .etape p { color: var(--gris); }
 
+  .tarifs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; text-align: left; }
+  .tarif { background: var(--glacier); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+  .tarif .t-nom { font-size: 15px; font-weight: 500; color: var(--sapin); }
+  .tarif .t-prix { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: var(--profond); line-height: 1.05; }
+  .tarif .t-desc { color: var(--gris); font-size: 16px; }
+  .tarif.sombre { background: var(--profond); }
+  .tarif.sombre .t-nom { color: var(--alpenglow); } .tarif.sombre .t-prix { color: #fff; } .tarif.sombre .t-desc { color: #A9C3CB; }
+  @media (max-width: 900px) { .tarifs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .tarifs { grid-template-columns: 1fr; } }
+
   /* Fondateur */
   .fondateur { background: linear-gradient(180deg, var(--neige), var(--sapin-pale)); }
   .fond-grille { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; }
@@ -214,6 +224,7 @@
     <nav class="nav-liens" aria-label="Navigation principale">
       <a href="#metiers">Métiers</a>
       <a href="#offre">Démarrer</a>
+      <a href="#tarifs">Tarifs</a>
       <a href="#fondateur">D'ici</a>
       <a class="pastille" href="tel:+33695732618">Appeler</a>
     </nav>
@@ -249,7 +260,7 @@
   <section class="section metiers" id="metiers">
     <div class="wrap entete">
       <h2 class="titre reveal">Fait pour votre métier.</h2>
-      <p class="soustitre reveal d1">Pas de grand projet informatique. On part de ce qui vous prend du temps chaque semaine.</p>
+      <p class="soustitre reveal d1">Du commerce de quartier à la PME industrielle, on part de ce qui vous prend du temps chaque semaine.</p>
     </div>
     <div class="rail reveal d2" tabindex="0" aria-label="Exemples par métier, faites défiler horizontalement">
       <article class="tuile t-rose">
@@ -269,8 +280,18 @@
       </article>
       <article class="tuile t-lac">
         <div class="pic"><svg class="ico"><use href="#i-telepherique"/></svg></div>
-        <div><p class="pour">PME, commerce</p><h3>Vos logiciels se parlent enfin.</h3></div>
-        <p class="txt">Les tâches répétitives entre e-mails, tableaux et commandes sont automatisées. Votre équipe apprend à utiliser l'IA en toute sécurité.</p>
+        <div><p class="pour">Transport, logistique</p><h3>Vos expéditions, suivies sans ressaisie.</h3></div>
+        <p class="txt">Documents de transport, suivi des livraisons, facturation et relances : ce qui se recopie à la main est automatisé. Vos clients savent où en est leur commande.</p>
+      </article>
+      <article class="tuile t-nuit">
+        <div class="pic"><svg class="ico"><use href="#i-montagne"/></svg></div>
+        <div><p class="pour">Industrie, décolletage, PME</p><h3>Des devis plus rapides, des équipes formées.</h3></div>
+        <p class="txt">Les demandes de prix sont préparées plus vite, les tâches répétitives entre logiciels, e-mails et tableaux sont automatisées, et vos équipes apprennent à utiliser l'IA en toute sécurité.</p>
+      </article>
+      <article class="tuile t-rose">
+        <div class="pic"><svg class="ico"><use href="#i-pin"/></svg></div>
+        <div><p class="pour">Immobilier, hôtellerie, cabinets</p><h3>Annonces, réponses et comptes rendus en un temps record.</h3></div>
+        <p class="txt">Les annonces se rédigent, les demandes des clients sont triées et ont une réponse, dans plusieurs langues si besoin. Les comptes rendus sont prêts à la fin du rendez-vous.</p>
       </article>
       <article class="tuile t-sapin">
         <div class="pic"><svg class="ico"><use href="#i-lac"/></svg></div>
@@ -304,6 +325,31 @@
           <p>Je forme votre équipe et je reste joignable. Si un outil ne sert pas, on le retire.</p>
         </div>
       </div>
+      <h2 class="titre reveal" id="tarifs" style="margin-top: 14vh">Des prix clairs, fixés d'avance.</h2>
+      <p class="soustitre reveal d1">Toujours au forfait, jamais à l'heure. Vous connaissez le prix avant que je commence.</p>
+      <div class="tarifs">
+        <div class="tarif reveal">
+          <p class="t-nom">Coup de pouce</p>
+          <p class="t-prix">390&nbsp;€</p>
+          <p class="t-desc">Un outil mis en place et réglé pour vous, avec une heure de prise en main. Idéal pour commencer.</p>
+        </div>
+        <div class="tarif reveal d1">
+          <p class="t-nom">Temps gagné</p>
+          <p class="t-prix">990&nbsp;€</p>
+          <p class="t-desc">Deux ou trois automatisations liées entre elles, la formation de l'équipe et un mois d'ajustements inclus.</p>
+        </div>
+        <div class="tarif sombre reveal d2">
+          <p class="t-nom">Atelier IA en équipe</p>
+          <p class="t-prix">590&nbsp;€</p>
+          <p class="t-desc">Une demi-journée dans vos locaux pour apprendre à votre équipe à utiliser l'IA au quotidien, sur vos vrais dossiers.</p>
+        </div>
+        <div class="tarif reveal d3">
+          <p class="t-nom">Projet entreprise</p>
+          <p class="t-prix"><span style="font-size:20px;font-weight:500">dès </span>2&nbsp;500&nbsp;€</p>
+          <p class="t-desc">Pour les PME : audit approfondi et automatisation de vos processus (devis, logistique, administratif), sur devis.</p>
+        </div>
+      </div>
+      <p class="soustitre reveal" style="margin: 26px auto 0; font-size: 17px">Suivi mensuel sans engagement : à partir de 69 € par mois. Prix nets, TVA non applicable.</p>
     </div>
   </section>
 
