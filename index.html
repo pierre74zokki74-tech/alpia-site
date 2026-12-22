@@ -141,15 +141,19 @@
   .regles h3 { font-size: clamp(25px, 2.7vw, 34px); font-weight: 600; line-height: 1.12; }
   .regles .grille p { color: var(--gris); margin-top: 10px; max-width: 44ch; }
 
-  /* Tarifs */
+  /* Parcours et suivi */
   .tarifs { background: var(--pierre); }
-  .prix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px; }
-  .prix li { background: #fff; border-radius: 14px; padding: 28px 24px 30px; }
-  .prix h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
-  .prix strong { display: block; font-size: clamp(38px, 3.7vw, 48px); letter-spacing: -.04em; line-height: 1; margin: 34px 0 14px; white-space: nowrap; }
-  .prix strong small { font-size: 18px; letter-spacing: 0; font-weight: 500; }
-  .prix p { font-size: 16px; color: var(--gris); }
-  .suivi { margin-top: 24px; }
+  .parcours { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px; margin-top: 56px; }
+  .etape { background: #fff; border-radius: 14px; padding: 30px 28px 34px; }
+  .etape h3 { font-size: 26px; font-weight: 600; margin-bottom: 14px; }
+  .etape p { color: var(--gris); }
+  .etape.phare { grid-area: 1 / 2 / 3 / 3; background: var(--nuit); color: #fff; padding: 38px 38px 40px; }
+  .etape.phare h3 { font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; color: var(--feu); }
+  .etape.phare p { color: #fff; font-size: 20px; }
+  .etape li { border-top: 1px solid var(--ligne-nuit); padding: 13px 0; color: var(--brume); }
+  .etape ul { margin-top: 22px; }
+  .etape li:last-child { padding-bottom: 0; }
+  .etape li b { font-weight: 600; color: #fff; }
 
   /* Fondateur */
   .fond .w { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(36px, 7vw, 100px); align-items: center; }
@@ -177,11 +181,12 @@
     .hero .w, .calcul .w, .demi .duo { grid-template-columns: minmax(0, 1fr); }
     .hero .chapo { max-width: 44ch; }
     .liste li { grid-template-columns: 1fr; gap: 8px; }
-    .prix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .etape.phare { grid-area: auto / 1 / auto / -1; }
+    .parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 620px) {
-    .prix, .regles .grille, .fond .w { grid-template-columns: minmax(0, 1fr); }
-    .prix strong { margin-top: 14px; }
+    .parcours, .regles .grille, .fond .w { grid-template-columns: minmax(0, 1fr); }
+    .etape.phare { padding: 30px 24px 32px; }
     .regles .grille { gap: 36px; }
     .onglets button { font-size: 14px; }
     .recu { padding: 18px 18px 20px; min-height: 196px; } .recu blockquote { font-size: 17px; }
@@ -205,7 +210,7 @@
     <nav aria-label="Navigation principale">
       <a href="#metiers">Métiers</a>
       <a href="#offre">Demi-journée offerte</a>
-      <a href="#tarifs">Tarifs</a>
+      <a href="#suivi">Suivi</a>
       <a href="#fondateur">D'ici</a>
       <a class="btn" href="tel:+33695732618">Appeler</a>
     </nav>
@@ -316,16 +321,22 @@
     </div>
   </section>
 
-  <section class="tarifs" id="tarifs">
+  <section class="tarifs" id="suivi">
     <div class="w">
-      <h2 class="r">Des prix clairs, fixés d'avance.</h2>
-      <ul class="prix">
-        <li class="r"><h3>Coup de pouce</h3><strong>390&nbsp;€</strong><p>Un outil mis en place et réglé pour vous, avec une heure de prise en main.</p></li>
-        <li class="r"><h3>Temps gagné</h3><strong>990&nbsp;€</strong><p>Deux ou trois automatisations liées entre elles, la formation de l'équipe et un mois d'ajustements.</p></li>
-        <li class="r"><h3>Atelier IA en équipe</h3><strong>590&nbsp;€</strong><p>Une demi-journée dans vos locaux pour utiliser l'IA au quotidien, sur vos vrais dossiers.</p></li>
-        <li class="r"><h3>Projet entreprise</h3><strong><small>dès</small> 2&nbsp;500&nbsp;€</strong><p>Pour les PME : audit approfondi et automatisation de vos processus, sur devis.</p></li>
-      </ul>
-      <p class="suivi r">Suivi mensuel sans engagement : à partir de 69 € par mois. Prix nets, TVA non applicable.</p>
+      <h2 class="r">Je ne vous laisse pas seul avec un outil.</h2>
+      <p class="chapo r">Vos besoins changent, l'IA aussi. Le suivi mensuel garde vos outils réglés sur votre façon de travailler.</p>
+      <div class="parcours">
+        <div class="etape r"><h3>1. Diagnostic</h3><p>On repère les tâches qui vous coûtent le plus de temps. Vous savez par quoi commencer.</p></div>
+        <div class="etape r"><h3>2. Installation</h3><p>Je mets l'outil en place, je le règle avec vous et je forme votre équipe.</p></div>
+        <div class="etape phare r"><h3>3. Suivi mensuel</h3><p>C'est là que le gain dure.</p>
+          <ul>
+            <li><b>Un point chaque mois</b> sur ce qui marche et ce qui coince.</li>
+            <li><b>Les réglages et corrections</b> quand vos documents ou vos habitudes changent.</li>
+            <li><b>La tâche suivante</b> à alléger, quand la première tourne bien.</li>
+            <li><b>Un seul interlocuteur</b>, local, qui connaît votre entreprise.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
