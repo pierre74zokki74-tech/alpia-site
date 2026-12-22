@@ -115,6 +115,23 @@
   .liste h3 { font-size: clamp(23px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; }
   .liste p { color: var(--gris); }
 
+  /* Exemple en 3D */
+  .volume { background: var(--pierre); }
+  .volume .w { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
+  .volume h2 { font-size: clamp(34px, 4.4vw, 54px); }
+  .volume .btn.contour, .volume .btn.contour:hover { color: var(--nuit); }
+  .volume .btn.contour:hover { background: rgba(29,43,58,.07); }
+  .volume .note { font-size: 15px; color: var(--gris); margin-top: 22px; max-width: 48ch; }
+  .vue { position: relative; display: block; border-radius: 18px; overflow: hidden; background: var(--nuit); box-shadow: 0 40px 70px -30px rgba(29,43,58,.6); }
+  .vue img { width: 100%; height: auto; transition: transform .6s var(--ease); }
+  .vue:hover img { transform: scale(1.03); }
+  .vue span { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: var(--feu); color: var(--nuit); font-weight: 600; line-height: 1.3; }
+  .plein { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: #131f2b; color: #fff; }
+  .plein[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .plein div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(4px + env(safe-area-inset-top, 0px)) 8px 4px 16px; background: var(--nuit); font-size: 15px; color: var(--brume); }
+  .plein button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: none; color: #fff; font-weight: 600; cursor: pointer; }
+  .plein iframe { width: 100%; height: 100%; border: 0; display: block; }
+
   /* Demi-journée */
   .demi { background: var(--nuit); color: #fff; overflow: hidden; }
   .demi .chapo { color: var(--brume); }
@@ -178,7 +195,7 @@
   @media (max-width: 960px) {
     .nav nav a:not(.btn) { display: none; }
     .hero { padding: 112px 0 60px; }
-    .hero .w, .calcul .w, .demi .duo { grid-template-columns: minmax(0, 1fr); }
+    .hero .w, .calcul .w, .volume .w, .demi .duo { grid-template-columns: minmax(0, 1fr); }
     .hero .chapo { max-width: 44ch; }
     .liste li { grid-template-columns: 1fr; gap: 8px; }
     .etape.phare { grid-area: auto / 1 / auto / -1; }
@@ -282,6 +299,21 @@
     </div>
   </section>
 
+  <section class="volume" id="devis-3d">
+    <div class="w">
+      <div>
+        <h2 class="r">Un devis que votre client comprend en un coup d'œil.</h2>
+        <p class="chapo r">Touchez une ligne de prix : le mur, le plafond ou la porte concernée s'allume. Votre client voit ce qu'il paie.</p>
+        <div class="actions r">
+          <a class="btn" href="devis-3d.html" data-3d>Voir l'exemple en 3D</a>
+          <a class="btn contour" href="mailto:contact@cohadia.fr?subject=Devis%20en%203D">Écrire à contact@cohadia.fr</a>
+        </div>
+        <p class="note r">Appartement et prix fictifs. Cette démonstration part d'un plan coté et d'un devis. Chaque maquette demande encore un contrôle humain.</p>
+      </div>
+      <a class="vue r" href="devis-3d.html" data-3d aria-label="Ouvrir l'exemple en 3D"><img src="devis-3d.jpg" alt="Appartement fictif en 3D, les murs du séjour allumés en orange" width="1216" height="864" loading="lazy"><span><b>Murs du séjour</b><b>902,88&nbsp;€</b></span></a>
+    </div>
+  </section>
+
   <section class="demi" id="offre">
     <div class="w">
       <h2 class="r">Une demi-journée offerte, chez vous.</h2>
@@ -372,6 +404,44 @@
   </div>
 </footer>
 
+<dialog class="plein" id="plein" aria-label="Exemple de devis en 3D"><div><span>Exemple fictif</span><button type="button">Fermer</button></div></dialog>
+
+<script>
+/* Exemple en 3D, ouvert par-dessus la page. L'ancre #exemple-3d permet de fermer avec le bouton retour. */
+{
+  const plein = document.getElementById('plein');
+  if (plein.showModal) {
+    const ANCRE = '#exemple-3d';
+    let ouvertIci = false;
+    const ouvrir = () => {
+      if (plein.open) return;
+      const cadre = document.createElement('iframe');
+      cadre.src = 'devis-3d.html'; cadre.title = 'Devis fictif en 3D';
+      plein.append(cadre); plein.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    };
+    const cacher = () => {
+      if (!plein.open) return;
+      plein.close(); plein.querySelector('iframe').remove();
+      document.documentElement.style.overflow = '';
+    };
+    const suivre = () => location.hash === ANCRE ? ouvrir() : cacher();
+    const fermer = () => {
+      cacher();
+      if (ouvertIci) { ouvertIci = false; history.back(); }
+      else history.replaceState(null, '', location.pathname);
+    };
+    document.querySelectorAll('[data-3d]').forEach(a => a.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); ouvrir(); ouvertIci = true; location.hash = ANCRE;
+    }));
+    plein.querySelector('button').addEventListener('click', fermer);
+    plein.addEventListener('cancel', e => { e.preventDefault(); fermer(); });
+    addEventListener('hashchange', suivre);
+    suivre();
+  }
+}
+</script>
 <script>
 {
   const $ = id => document.getElementById(id);
