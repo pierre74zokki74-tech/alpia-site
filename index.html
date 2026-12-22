@@ -115,6 +115,16 @@
   .liste h3 { font-size: clamp(23px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; }
   .liste p { color: var(--gris); }
 
+  /* Tailles d'entreprise */
+  .titre-tailles { font-size: clamp(30px, 3.8vw, 46px); font-weight: 700; margin-top: clamp(64px, 8vw, 104px); }
+  .tailles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .tailles li { background: var(--pierre); border-radius: 14px; padding: 26px 26px 30px; }
+  .tailles b { display: block; font-size: clamp(44px, 5vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--orange); white-space: nowrap; }
+  .tailles h4 { font-size: 22px; font-weight: 600; margin: 14px 0 8px; line-height: 1.2; }
+  .tailles p { color: var(--gris); }
+  .plus { margin-top: 28px; font-size: 20px; max-width: 62ch; }
+  .plus a { display: inline-block; padding: 8px 0; font-weight: 600; color: var(--orange); text-decoration: underline; text-underline-offset: 4px; }
+
   /* Exemple en 3D */
   .volume { background: var(--pierre); }
   .volume .w { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
@@ -202,7 +212,7 @@
     .parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 620px) {
-    .parcours, .regles .grille, .fond .w { grid-template-columns: minmax(0, 1fr); }
+    .parcours, .regles .grille, .fond .w, .tailles { grid-template-columns: minmax(0, 1fr); }
     .etape.phare { padding: 30px 24px 32px; }
     .regles .grille { gap: 36px; }
     .onglets button { font-size: 14px; }
@@ -240,7 +250,7 @@
     <div class="w">
       <div>
         <h1>La paperasse se prépare. <span>Vous validez.</span></h1>
-        <p class="chapo">J'installe l'IA, simplement, dans les commerces, ateliers, PME et mairies de Haute-Savoie. Sans jargon.</p>
+        <p class="chapo">J'installe l'IA, simplement, dans les commerces, ateliers, PME et mairies de Haute-Savoie. De l'indépendant à l'équipe de 20 personnes, sans jargon.</p>
         <div class="actions">
           <a class="btn" href="#offre">Ma demi-journée offerte</a>
           <a class="btn contour" href="tel:+33695732618">06 95 73 26 18</a>
@@ -286,7 +296,7 @@
   <section id="metiers">
     <div class="w">
       <h2 class="r">Fait pour votre métier.</h2>
-      <p class="chapo r">Du commerce de quartier à la PME industrielle, on part de ce qui vous prend du temps chaque semaine.</p>
+      <p class="chapo r">Du commerce de quartier à la PME industrielle, on part de ce qui vous prend du temps chaque semaine. Votre métier n'est pas dans la liste ? Parlons-en quand même.</p>
       <ul class="liste">
         <li class="r"><span>Industrie, décolletage</span><h3>Des demandes de prix prêtes à chiffrer.</h3><p>Les informations sont extraites des mails et des plans, ce qui manque est signalé, et vos équipes apprennent à utiliser l'IA en sécurité.</p></li>
         <li class="r"><span>Artisan du bâtiment</span><h3>Du chantier au devis, sans ressaisie.</h3><p>Le devis est préparé à partir de vos notes vocales. Les factures impayées sont relancées poliment, à la bonne date.</p></li>
@@ -296,6 +306,14 @@
         <li class="r"><span>Immobilier, cabinets</span><h3>Annonces et comptes rendus déjà rédigés.</h3><p>Les demandes des clients sont triées, avec une réponse proposée, dans plusieurs langues si besoin.</p></li>
         <li class="r"><span>Mairie, association</span><h3>Le compte rendu est prêt à relire.</h3><p>Il est rédigé à partir de l'enregistrement de la réunion. Les questions des habitants sont triées.</p></li>
       </ul>
+      <h3 class="titre-tailles r">Et pour votre taille.</h3>
+      <p class="chapo r">Un petit réglage ou un projet complet : on commence par ce qui vous soulage le plus vite.</p>
+      <ul class="tailles">
+        <li class="r"><b>Seul</b><h4>Indépendant, artisan</h4><p>Un premier outil simple, par exemple pour vos devis ou vos relances. Je vous montre comment vous en servir.</p></li>
+        <li class="r"><b>2 à 9</b><h4>Petite équipe</h4><p>Les tâches qui se répètent sont allégées, et chacun sait se servir de l'outil.</p></li>
+        <li class="r"><b>10 à 20</b><h4>PME</h4><p>Un projet par étapes, service par service, avec la formation des équipes et des règles claires sur vos données.</p></li>
+      </ul>
+      <p class="plus r"><b>Vous êtes plus de 20 ?</b> Parlons-en. On commence par un seul service, puis on avance si le résultat est là. <a href="#contact">Me contacter</a></p>
     </div>
   </section>
 
