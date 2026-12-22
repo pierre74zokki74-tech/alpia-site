@@ -125,13 +125,28 @@
   .temps h3 { font-size: clamp(25px, 2.9vw, 36px); font-weight: 600; line-height: 1.12; }
   .temps .note { color: var(--brume); font-size: 16px; margin-top: 24px; max-width: 62ch; }
 
-  /* Données */
-  .donnees { background: var(--pierre); }
-  .donnees .w { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 90px); align-items: start; }
-  .donnees ul { border-bottom: 1px solid #C5CCD3; }
-  .donnees li { padding: 24px 0; border-top: 1px solid #C5CCD3; }
-  .donnees h3 { font-size: clamp(22px, 2.1vw, 27px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
-  .donnees li p { color: var(--gris); margin-top: 6px; max-width: 54ch; }
+  /* Données : les engagements sont écrits dans un cadenas qui se ferme à l'arrivée */
+  .donnees { background: var(--pierre); overflow: hidden; }
+  .donnees .w { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 90px); align-items: center; }
+  .cadenas { position: relative; width: min(100%, 600px); margin-inline: auto; padding-top: clamp(130px, 17vw, 200px); }
+  .anse { position: absolute; top: 0; left: 50%; width: 66%; height: clamp(190px, 25vw, 290px); margin-left: -33%; border: clamp(36px, 4.6vw, 58px) solid #8596A6; border-bottom: 0; border-radius: 999px 999px 0 0; }
+  .js .anse { transform: translateY(-34px); transition: transform .5s .5s cubic-bezier(.5, 0, .8, .4); }
+  .js .cadenas.vu .anse { transform: none; }
+  .corps { position: relative; background: var(--nuit); color: #fff; border-radius: 32px; padding: 30px 38px 34px; box-shadow: 0 50px 80px -36px rgba(29,43,58,.75); }
+  .serrure { display: block; width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%; background: var(--feu); position: relative; }
+  .serrure::before { content: ""; position: absolute; left: 30px; top: 18px; width: 24px; height: 24px; border-radius: 50%; background: var(--nuit); }
+  .serrure::after { content: ""; position: absolute; left: 36px; top: 38px; width: 12px; height: 27px; border-radius: 0 0 4px 4px; background: var(--nuit); }
+  .corps li { padding: 15px 0; text-align: center; border-top: 1px solid var(--ligne-nuit); }
+  .corps li:first-child { border-top: 0; }
+  .corps li:last-child { padding-bottom: 0; }
+  .corps h3 { font-size: clamp(21px, 2vw, 25px); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; }
+  .corps li p { color: var(--brume); margin-top: 4px; font-size: 17px; }
+
+  /* Goûtez-y */
+  .gout { background: var(--nuit); color: #fff; padding: clamp(70px, 9vw, 120px) 0; }
+  .gout h2 { font-size: clamp(42px, 7vw, 92px); line-height: 1; }
+  .gout h2 span { display: block; color: var(--feu); }
+  .gout .chapo { color: var(--brume); }
 
   /* Tailles d'entreprise */
   .titre-tailles { font-size: clamp(30px, 3.8vw, 46px); font-weight: 700; margin-top: clamp(64px, 8vw, 104px); }
@@ -233,6 +248,7 @@
     .parcours, .regles .grille, .fond .w, .tailles { grid-template-columns: minmax(0, 1fr); }
     .etape.phare { padding: 30px 24px 32px; }
     .regles .grille { gap: 36px; }
+    .corps { padding: 24px 22px 28px; border-radius: 26px; }
     .onglets button { font-size: 14px; }
     .recu { padding: 18px 18px 20px; min-height: 196px; } .recu blockquote { font-size: 17px; }
     .sorti { margin: 0 8px 8px; padding: 14px; } .sorti dl div { font-size: 15px; }
@@ -243,6 +259,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .r { opacity: 1; transform: none; } .js .plan.r { transform: rotate(2.2deg); }
+    .js .anse { transform: none; }
     *, *::before { transition: none !important; }
   }
 </style>
@@ -396,15 +413,21 @@
     <div class="w">
       <div>
         <h2 class="r">Vos données restent les vôtres.</h2>
-        <p class="chapo r">La sécurité se règle avant d'installer quoi que ce soit, pas après.</p>
+        <p class="chapo r">Cinq engagements, réglés avant d'installer quoi que ce soit.</p>
       </div>
-      <ul>
-        <li class="r"><h3>Des comptes à votre nom</h3><p>Les outils sont ouverts à votre nom. Si on arrête de travailler ensemble, vous gardez vos comptes et vos données.</p></li>
-        <li class="r"><h3>Vos mots de passe, vous seul les tapez</h3><p>Je ne vous les demande jamais, ni par message, ni par téléphone.</p></li>
-        <li class="r"><h3>Le strict nécessaire</h3><p>L'outil n'a accès qu'aux dossiers utiles à la tâche. On choisit ensemble lesquels, et où ils sont stockés.</p></li>
-        <li class="r"><h3>Pas d'entraînement avec vos échanges</h3><p>Je coupe l'option qui permet à l'outil d'IA d'apprendre à partir de vos données.</p></li>
-        <li class="r"><h3>Une personne valide toujours</h3><p>Aucun message, devis ou document ne part sans l'accord de quelqu'un chez vous.</p></li>
-      </ul>
+      <div class="cadenas r">
+        <span class="anse" aria-hidden="true"></span>
+        <div class="corps">
+          <span class="serrure" aria-hidden="true"></span>
+          <ul>
+            <li><h3>Des comptes à votre nom</h3><p>Si on arrête de travailler ensemble, vous gardez vos comptes.</p></li>
+            <li><h3>Vos mots de passe restent à vous</h3><p>Je ne vous les demande jamais.</p></li>
+            <li><h3>Le strict nécessaire</h3><p>L'outil ne voit que les dossiers que vous choisissez.</p></li>
+            <li><h3>L'IA n'apprend pas sur vous</h3><p>Je coupe l'option qui la laisse s'entraîner avec vos données.</p></li>
+            <li><h3>Une personne valide toujours</h3><p>Rien ne part sans l'accord de quelqu'un chez vous.</p></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -436,6 +459,14 @@
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="gout">
+    <div class="w">
+      <h2 class="r">Goûtez-y une fois. <span>Vous ne voudrez plus revenir en arrière.</span></h2>
+      <p class="chapo r">Commencez petit : une demi-journée offerte, et une première tâche allégée si vous le voulez.</p>
+      <div class="actions r"><a class="btn" href="#offre">Ma demi-journée offerte</a></div>
     </div>
   </section>
 
