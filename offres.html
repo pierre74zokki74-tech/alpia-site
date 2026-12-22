@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Trois offres côte à côte</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Exemple fictif : trois offres d'artisans mises côte à côte.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EE,#131f2b);--card:light-dark(#fff,#1D2B3A);--ink:light-dark(#1D2B3A,#F6F4F0);--mut:light-dark(#51606E,#B7C4D0);--line:light-dark(#D9D5CC,#3A4D60);--feu:light-dark(#E2631A,#F58440);--feutxt:light-dark(#A8410A,#FFA36B);--pale:light-dark(#FDE6D8,#4A3226);--mur:light-dark(#fff,#2A3D50);--mur2:light-dark(#E9E5DD,#22333F);--sol:light-dark(#DCD7CC,#33485C);--joint:light-dark(#C9C3B6,#48607A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--feu);outline-offset:2px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:#1D2B3A;color:#fff}
+.top,.side{padding:12px max(16px,3vw)}.top{padding-bottom:0}
+header svg{width:140px;height:auto;display:block}
+header small{color:#B7C4D0;font-size:14px}
+nav{display:flex;width:100%;gap:4px;background:#131f2b;border-radius:12px;padding:4px;margin-top:8px}
+nav button{flex:1;min-height:44px;border-radius:9px;color:#B7C4D0;font-size:16px;font-weight:500;padding:0 4px;white-space:nowrap}
+nav [aria-current=true]{background:#F4F2EE;color:#1D2B3A;font-weight:600}
+.mods,.note{display:none}
+@media(min-width:900px){.app{display:grid;grid-template-columns:226px minmax(0,1fr);grid-template-rows:auto 1fr}header{display:contents}
+.top{grid-column:1/-1;background:#1D2B3A;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 24px}.top svg{width:128px}
+.side{background:var(--card);color:var(--ink);border-right:1px solid var(--line);padding:16px 12px}
+.mods{display:block}.mods li{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;color:var(--mut);font-size:16px}.mods i{margin-left:auto;font-style:normal;font-size:20px;line-height:1}.mods .act{color:var(--ink);font-weight:600}.act i{transform:rotate(90deg)}
+nav{display:grid;width:auto;margin:0 0 6px;background:none;padding:0;border-radius:0}nav button{text-align:left;padding:0 12px 0 44px;color:var(--ink);border-radius:6px}nav [aria-current=true]{background:#1D2B3A;color:#fff}:root[data-theme=dark] nav [aria-current=true]{background:#F4F2EE;color:#1D2B3A}
+.note{display:block;margin-top:22px;font-size:14px;line-height:1.4;color:var(--mut);padding:14px 10px 0;border-top:1px solid var(--line)}}
+@media(min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) nav [aria-current=true]{background:#F4F2EE;color:#1D2B3A}}
+.mods .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+.fic{position:fixed;left:10px;bottom:10px;z-index:5;pointer-events:none;background:#1D2B3A;color:#fff;border:1px solid #F58440;border-radius:8px;padding:4px 10px;font-size:14px;font-weight:600}
+.fil{font-size:15px;color:var(--mut);margin-bottom:8px}
+.tt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}.tt .go{margin:0}
+.st{display:inline-block;background:#A8410A;color:#fff;font-size:14px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.lst{margin-top:22px;background:var(--card)}.lst th:first-child{width:auto}.lst th,.lst td{text-align:left;padding:0 12px;font-size:16px}.lst thead th{font-size:15px;color:var(--mut);padding-block:10px;border-bottom-width:1px}
+.lst tbody tr{cursor:pointer}.lst tbody td{padding-block:10px}.lst small{display:block;color:var(--mut);font-size:14px}.lst button{min-height:56px;width:100%;text-align:left;font-weight:600}.lst .pt2{display:none}.lst th:nth-child(n+6),.lst td:nth-child(n+6){text-align:right}.lst tbody tr:nth-child(even):not(.sel){background:var(--bg)}
+@media(max-width:700px){.gd{display:none}.lst .pt2{display:block;font-weight:400}.lst th,.lst td{padding-inline:8px}.lst tbody td{font-size:15px}.st{font-size:13px;padding:3px 6px}}
+.ouv{display:grid;gap:28px;margin-top:30px}.ouv h2{margin-bottom:12px}@media(min-width:1080px){.ouv{grid-template-columns:4fr 5fr}}
+.pos th,.pos td,.pos th:first-child{width:auto;text-align:right;padding:10px 5px;font-size:15px;white-space:nowrap}.pos th:nth-child(2){text-align:left;white-space:normal;width:38%}.pos td:first-child,.pos th:first-child{text-align:left;width:11%;padding-left:0;color:var(--mut)}.pos .al td:last-child{color:var(--feutxt);font-weight:600}
+.pos thead th:nth-child(4){white-space:normal;line-height:1.2}.pied{margin-top:14px;font-size:16px}
+section{padding-block:clamp(22px,3.500vw,44px)}
+h1{font-size:clamp(30px,4.600vw,48px);line-height:1.06;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:600}
+.sous{color:var(--mut);margin-top:10px;max-width:60ch}
+.go{display:block;min-height:54px;padding:10px 26px;border-radius:12px;background:#F58440;color:#1D2B3A;font-weight:600;margin-top:22px}
+@media(max-width:600px){.go,.tt .go{width:100%}}
+/* devis reçus */
+.pap article{background:#fff;color:#1D2B3A;padding:22px 20px;box-shadow:0 1px 2px #0002,0 10px 26px #0002;font-size:15px;line-height:1.4}
+.pap h3{font-size:19px;margin-bottom:2px}.pap small{color:#51606E;font-size:14px}
+.pap li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:7px 0;border-top:1px solid #E4E0D8}
+.pap ul{margin:14px 0}.pap li b{font-weight:500;white-space:nowrap}
+.pap .tot{margin-top:14px;border-top:2px solid #1D2B3A;padding-top:10px;display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:18px}
+.pap .b{font-family:Georgia,serif}.pap .b h3{font-weight:400;font-size:24px}
+.pap .c{font-family:Arial,Helvetica,sans-serif;font-size:14px}.pap .c h3{background:#51606E;color:#fff;margin:-22px -20px 8px;padding:18px 20px}
+/* comparatif */
+.bars{margin-top:22px}
+.seg{display:flex;gap:4px;background:var(--line);border-radius:12px;padding:4px;max-width:480px}
+.seg button{flex:1;min-height:44px;border-radius:9px;font-size:16px;font-weight:500;color:var(--ink);padding:0 6px}
+.seg [aria-pressed=true]{background:var(--card);font-weight:600}
+.bar{display:grid;grid-template-columns:24px minmax(0,1fr) 98px;gap:10px;align-items:center;margin-top:10px}
+.bar b{font-weight:600;font-size:18px}.bar i{display:block;height:26px;background:var(--ink);transition:width .6s cubic-bezier(.3,.8,.3,1)}
+.bar span{font-size:18px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecart{margin-top:14px}.ecart b{font-size:26px;font-weight:700;color:var(--feutxt);white-space:nowrap}
+.duo{display:grid;gap:0 44px;margin-top:26px}
+.vue{position:sticky;top:0;z-index:2;background:var(--bg);margin-inline:calc(-1*max(16px,3vw));padding:8px max(16px,3vw);border-bottom:1px solid var(--line)}
+.vue svg{display:block;width:100%;height:clamp(180px,29vh,250px)}
+.leg{font-size:15px;line-height:1.35;text-align:center;min-height:2.700em;display:grid;place-content:center}
+.leg b{color:var(--feutxt);font-weight:600}
+@media(min-width:1080px){.duo{grid-template-columns:5fr 6fr}.vue{align-self:start;top:16px;margin:0;padding:0;border:0}.vue svg{height:auto;max-height:66vh}.leg{font-size:17px}}
+.z{fill:var(--feu);fill-opacity:0;stroke:var(--feu);stroke-width:0;transition:fill-opacity .3s}
+.z.on{fill-opacity:.62;stroke-width:2.500}
+.z.lin{fill:none;stroke-width:0}.z.lin.on{stroke-width:4}
+.hit{cursor:pointer}
+.filtre{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-size:16px}
+input[type=checkbox]{appearance:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:7px;margin:0;flex:none;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+input:checked{background:#F58440;border-color:#F58440}
+input:checked::after{content:"";width:7px;height:13px;border:solid #1D2B3A;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:0;text-align:right;font-weight:400;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;width:37%}
+thead th{border-bottom:2px solid var(--ink)}
+thead button,.pt{width:100%;min-height:48px}
+thead button{font-weight:600;font-size:16px;text-align:right;padding:0 6px;text-decoration:underline;text-decoration-color:var(--feu);text-underline-offset:5px;text-decoration-thickness:2px}
+thead button[aria-pressed=true]{background:var(--pale)}
+.pt{text-align:left;font-weight:500;font-size:16px;line-height:1.2;padding:9px 6px 9px 0}
+tbody td{padding:0 6px;font-size:16px;white-space:nowrap}
+tr.sel>*{background:var(--pale)}tr.sel .pt{padding-left:8px}
+td.al{color:var(--feutxt);font-weight:600}
+td.al span{display:inline-block;border-bottom:2px solid var(--feu)}
+td.inc{color:var(--mut);font-size:15px}
+tr.det td{text-align:left;white-space:normal;background:var(--card);padding:12px 14px 16px;font-size:16px}
+.det li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px;padding:6px 0}
+.det li>b{font-weight:600}.det em{display:block;font-style:normal;color:var(--feutxt);font-weight:500}
+tfoot th,tfoot td{padding:12px 6px;font-weight:600;font-size:16px;border-bottom:1px solid var(--line)}tfoot th{padding-left:0}
+tfoot tr+tr>*{font-weight:400;color:var(--mut);font-size:15px;padding-block:9px}
+@media(max-width:420px){tbody td,tfoot td{padding-inline:4px;font-size:15px}td.inc{font-size:14px}.pt{font-size:15px}}
+/* questions */
+.qs{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.qs article{background:var(--card);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.qs label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:16px;line-height:1.35}
+.msg{white-space:pre-line;font-size:15px;color:var(--mut);margin:14px 0 18px}
+.qs .tt{margin-bottom:6px}.cop{margin-top:auto;min-height:50px;border-radius:12px;border:2px solid var(--ink);font-weight:600}
+.lu{margin-top:18px;font-size:16px}
+.flux{display:grid;gap:12px;margin-top:24px}.flux>div{background:var(--card);padding:18px 20px;position:relative}.flux h2{font-size:19px;margin-bottom:8px}.flux li{padding:5px 0;font-size:16px;line-height:1.35}
+.flux #ecr{background:var(--pale)}.flux .st{margin-top:10px}.flux .fait{outline:3px solid var(--feu)}
+.flux>div+div::before{content:"";position:absolute;width:18px;height:18px;border:solid var(--feu);border-width:3px 3px 0 0;top:-17px;left:50%;transform:rotate(135deg)}
+@media(min-width:760px){.flux{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}.flux>div+div::before{top:50%;left:-29px;transform:rotate(45deg)}}
+.duo.val{margin-top:34px;padding-bottom:44px;gap:30px 44px}
+.chx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.chx button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 8px;min-height:104px}.chx span,.chx small{display:block;font-size:15px}.chx small{color:var(--mut);font-size:14px;margin-top:4px}
+.chx [aria-pressed=true]{border-color:var(--feu);background:var(--pale)}.avis{margin-top:14px;font-size:16px}
+.opt{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}.opt small{display:block;color:var(--mut);font-size:15px;line-height:1.35}
+button:disabled{opacity:.5;cursor:default}.res{margin-top:14px;font-weight:500}
+@media(max-width:600px){nav button{font-size:14.500px;padding:0 2px}.lrg{display:none}}
+.fin{background:#1D2B3A;color:#fff}.fin .w{padding-block:clamp(30px,5vw,60px)}
+.fin p{font-size:clamp(26px,3.800vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:24ch}
+.fin small{display:block;color:#B7C4D0;font-size:16px;margin-top:16px;max-width:60ch}.fin a{color:#F58440}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<p class="fic">Exemple fictif</p>
+<div class="app"><header><div class="top"><div class="lg"><svg role="img" aria-label="Cohadia Consulting" xmlns="http://www.w3.org/2000/svg" viewBox="-6 2 492.3 129"><path d="M36.1 79Q28.4 79 21.8 76.25Q15.2 73.5 10.25 68.55Q5.3 63.6 2.65 57Q0 50.4 0 42.8Q0 35.2 2.65 28.6Q5.3 22 10.25 17.1Q15.2 12.2 21.75 9.4Q28.3 6.6 36.1 6.6Q44.5 6.6 50.9 9.35Q57.3 12.1 62.2 16.9L53 26.1Q50.1 22.9 45.9 21.1Q41.7 19.3 36.1 19.3Q31.2 19.3 27.15 20.95Q23.1 22.6 20.1 25.75Q17.1 28.9 15.5 33.25Q13.9 37.6 13.9 42.8Q13.9 48.1 15.5 52.4Q17.1 56.7 20.1 59.85Q23.1 63 27.15 64.7Q31.2 66.4 36.1 66.4Q42 66.4 46.25 64.6Q50.5 62.8 53.4 59.5L62.6 68.7Q57.7 73.6 51.2 76.3Q44.7 79 36.1 79ZM105.2 79.1Q97.5 79.1 90.85 76.3Q84.2 73.5 79.25 68.55Q74.3 63.6 71.5 56.95Q68.7 50.3 68.7 42.7Q68.7 35.1 71.45 28.55Q74.2 22 79.15 17.05Q84.1 12.1 90.7 9.35Q97.3 6.6 105 6.6Q112.8 6.6 119.4 9.35Q126 12.1 130.95 17.05Q135.9 22 138.7 28.6Q141.5 35.2 141.5 42.8Q141.5 50.4 138.7 57Q135.9 63.6 130.95 68.55Q126 73.5 119.45 76.3Q112.9 79.1 105.2 79.1ZM105 66.4Q111.8 66.4 116.8 63.4Q121.8 60.4 124.65 55.1Q127.5 49.8 127.5 42.7Q127.5 37.5 125.9 33.2Q124.3 28.9 121.3 25.75Q118.3 22.6 114.2 20.9Q110.1 19.2 105 19.2Q98.4 19.2 93.35 22.15Q88.3 25.1 85.45 30.4Q82.6 35.7 82.6 42.7Q82.6 48 84.25 52.4Q85.9 56.8 88.85 59.9Q91.8 63 95.95 64.7Q100.1 66.4 105 66.4ZM155.3 78V7.7H168.9V78ZM199.4 78V7.7H213V78ZM163.9 47.7V35.7H203.2V47.7ZM225.2 78 253.5 7.7H264.6L292.8 78H278.3L256.5 20.3H261.5L239.4 78ZM240.2 64.9V53.5H278V64.9ZM313.4 78V65.9H331.3Q338.1 65.9 343.2 63.05Q348.3 60.2 351.15 55Q354 49.8 354 42.7Q354 35.8 351.1 30.65Q348.2 25.5 343.1 22.65Q338 19.8 331.3 19.8H313.1V7.7H331.5Q339.3 7.7 345.95 10.3Q352.6 12.9 357.55 17.65Q362.5 22.4 365.25 28.8Q368 35.2 368 42.8Q368 50.4 365.25 56.85Q362.5 63.3 357.6 68.05Q352.7 72.8 346.05 75.4Q339.4 78 331.7 78ZM304.1 78V7.7H317.7V78Z" fill="#fff"/><path d="M380 78V7.1H397.9V78ZM408.3 78 435.8 7.1H453.1L480.3 78H461.6L441.1 18.4H447.6L426.6 78ZM425 65.6V51.4H464.1V65.6Z" fill="#F58440"/><path d="M11.94 124.31Q9.59 124.31 7.59 123.46Q5.59 122.61 4.1 121.07Q2.61 119.54 1.81 117.51Q1 115.47 1 113.15Q1 110.83 1.81 108.79Q2.61 106.76 4.1 105.25Q5.59 103.73 7.59 102.86Q9.59 101.99 11.94 101.99Q14.58 101.99 16.5 102.86Q18.42 103.73 19.91 105.21L17.49 107.63Q16.53 106.58 15.15 105.99Q13.77 105.4 11.94 105.4Q10.33 105.4 9 105.96Q7.67 106.52 6.69 107.55Q5.71 108.59 5.19 110.02Q4.66 111.44 4.66 113.15Q4.66 114.86 5.19 116.28Q5.71 117.71 6.69 118.75Q7.67 119.78 9 120.34Q10.33 120.9 11.94 120.9Q13.93 120.9 15.31 120.3Q16.69 119.69 17.65 118.64L20.07 121.06Q18.58 122.57 16.56 123.44Q14.55 124.31 11.94 124.31ZM64.15 124.31Q61.83 124.31 59.81 123.44Q57.8 122.57 56.28 121.04Q54.76 119.5 53.91 117.47Q53.06 115.44 53.06 113.12Q53.06 110.79 53.91 108.78Q54.76 106.76 56.26 105.23Q57.77 103.69 59.77 102.84Q61.77 101.99 64.09 101.99Q66.42 101.99 68.42 102.84Q70.42 103.69 71.94 105.23Q73.45 106.76 74.31 108.79Q75.16 110.83 75.16 113.15Q75.16 115.47 74.31 117.51Q73.45 119.54 71.95 121.06Q70.45 122.57 68.45 123.44Q66.45 124.31 64.15 124.31ZM64.09 120.9Q66.29 120.9 67.95 119.91Q69.61 118.92 70.56 117.16Q71.5 115.41 71.5 113.12Q71.5 111.41 70.96 110Q70.42 108.59 69.42 107.55Q68.43 106.52 67.08 105.96Q65.74 105.4 64.09 105.4Q61.92 105.4 60.26 106.38Q58.61 107.35 57.66 109.09Q56.71 110.83 56.71 113.12Q56.71 114.82 57.26 116.27Q57.8 117.71 58.78 118.73Q59.75 119.75 61.12 120.33Q62.48 120.9 64.09 120.9ZM110.57 124V102.3H113.05L114.13 106.39V124ZM125.6 124 112.61 107.04 113.05 102.3 126.04 119.26ZM125.6 124 124.52 120.19V102.3H128.08V124ZM170.19 124.31Q167.61 124.31 165.82 123.38Q164.02 122.45 162.59 120.65L165.01 118.23Q165.91 119.54 167.15 120.26Q168.39 120.99 170.31 120.99Q172.11 120.99 173.18 120.25Q174.25 119.5 174.25 118.2Q174.25 117.12 173.69 116.44Q173.13 115.75 172.22 115.3Q171.3 114.86 170.2 114.5Q169.1 114.14 168 113.69Q166.9 113.24 165.99 112.56Q165.07 111.88 164.51 110.79Q163.96 109.71 163.96 108.03Q163.96 106.11 164.9 104.76Q165.85 103.42 167.46 102.7Q169.07 101.99 171.05 101.99Q173.19 101.99 174.88 102.83Q176.57 103.66 177.63 104.97L175.21 107.38Q174.28 106.33 173.27 105.82Q172.26 105.31 170.96 105.31Q169.35 105.31 168.43 105.96Q167.52 106.61 167.52 107.79Q167.52 108.78 168.08 109.38Q168.64 109.99 169.55 110.41Q170.47 110.83 171.57 111.2Q172.67 111.57 173.77 112.03Q174.87 112.5 175.78 113.23Q176.7 113.96 177.25 115.1Q177.81 116.25 177.81 117.99Q177.81 120.9 175.75 122.61Q173.69 124.31 170.19 124.31ZM221.9 124.31Q219.45 124.31 217.5 123.19Q215.55 122.08 214.41 120.14Q213.28 118.2 213.28 115.75V102.3H216.85V115.72Q216.85 117.3 217.51 118.47Q218.18 119.63 219.33 120.26Q220.47 120.9 221.9 120.9Q223.36 120.9 224.47 120.26Q225.59 119.63 226.24 118.47Q226.89 117.3 226.89 115.75V102.3H230.46V115.78Q230.46 118.23 229.34 120.16Q228.22 122.08 226.3 123.19Q224.38 124.31 221.9 124.31ZM266.7 124V102.3H270.27V124ZM269.15 124V120.75H280.5V124ZM318.32 124V102.92H321.89V124ZM311.25 105.56V102.3H328.96V105.56ZM363.84 124V102.3H367.4V124ZM403.89 124V102.3H406.37L407.46 106.39V124ZM418.93 124 405.94 107.04 406.37 102.3 419.36 119.26ZM418.93 124 417.84 120.19V102.3H421.41V124ZM467.7 124.31Q465.47 124.31 463.48 123.44Q461.5 122.57 460.01 121.04Q458.52 119.5 457.67 117.47Q456.82 115.44 456.82 113.12Q456.82 110.79 457.67 108.78Q458.52 106.76 460.03 105.23Q461.53 103.69 463.56 102.84Q465.59 101.99 467.95 101.99Q470.52 101.99 472.72 102.98Q474.92 103.97 476.41 105.8L473.99 108.22Q473.03 106.86 471.42 106.13Q469.81 105.4 467.95 105.4Q465.72 105.4 464.03 106.38Q462.34 107.35 461.41 109.09Q460.48 110.83 460.48 113.12Q460.48 115.41 461.42 117.16Q462.37 118.92 463.98 119.91Q465.59 120.9 467.64 120.9Q469.81 120.9 471.37 120.11Q472.94 119.32 473.78 117.75Q474.61 116.19 474.61 113.89L476.84 115.51H467.58V112.25H478.3V112.75Q478.3 116.62 476.92 119.19Q475.54 121.77 473.16 123.04Q470.77 124.31 467.7 124.31Z" fill="#fff"/></svg></div><small>Démonstration : chantier, artisans et prix inventés</small></div>
+<div class="side"><ul class="mods"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Tableau de bord</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12v18H5zM20 7v2M20 13v2M11 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 16c0-2 1.300-3 3-3s3 1 3 3"/></svg>Contacts</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Ventes<i>›</i></li><li class=act><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M10 13v4M14 13v4"/></svg>Achats<i>›</i></li></ul>
+<nav aria-label="Achats"><button id="n-devis" data-v="devis">Offres<span class="lrg"> reçues</span></button><button id="n-comparatif" data-v="comparatif">Comparatif</button><button id="n-questions" data-v="questions">Questions</button><button id="n-validation" data-v="validation">Validation</button></nav>
+<ul class="mods"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M8 13h3M8 16h6"/></svg>Projets<i>›</i></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l3-4h10l3 4v12H4zM4 8h16M10 8v4h4V8"/></svg>Produits<i>›</i></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>Banking</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v16H4zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"/></svg>Comptabilité<i>›</i></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></svg>Documents<i>›</i></li></ul>
+<p class="note">Seul le module Achats est actif ici. Cette démonstration n'est reliée à aucun logiciel de gestion.</p></div></header>
+<main>
+<section id="v-devis"><div class="w"><p class="fil">Achats › Offres reçues</p><div class="tt"><h1>Offres reçues</h1><button class="go" id="go1">Comparer les 3 offres</button></div>
+<p class="sous">Projet « Salle de bain », lot carrelage : 6 m² au sol, 22 m² aux murs. Touchez une offre pour l'ouvrir.</p>
+<p class="lu"><b>Comment lire cet exemple :</b> trois artisans ont répondu pour le même travail. Ouvrez leurs offres, puis touchez « Comparer les 3 offres ».</p>
+<table class="lst"><thead><tr><th scope="col" class="gd">Date</th><th scope="col" class="gd">N°</th><th scope="col">Statut</th><th scope="col">Fournisseur</th><th scope="col" class="gd">Titre</th><th scope="col">Net</th><th scope="col" class="gd">Brut</th></tr></thead><tbody id="lst"></tbody></table>
+<div class="ouv"><div><h2>Document reçu</h2><div class="pap" id="pap"></div></div><div><h2>Positions relevées</h2><table class="pos"><thead><tr><th scope="col">Pos.</th><th scope="col">Description</th><th scope="col">Qté</th><th scope="col">Prix unit.</th><th scope="col">CHF</th></tr></thead><tbody id="pos"></tbody></table><p class="pied" id="pied"></p></div></div>
+</div></section>
+
+<section id="v-comparatif" hidden><div class="w"><p class="fil">Achats › Offres reçues › Comparatif</p><h1>6 points à éclaircir avant de choisir</h1>
+<div class="bars"><div class="seg" role="group" aria-label="Montants à comparer"><button id="s0">Total annoncé</button><button id="s1">Même travail</button></div>
+<div id="bars"></div><p class="ecart" id="ecart" aria-live="polite"></p></div>
+<div class="duo"><div class="vue"><svg id="axo" viewBox="0 0 640 662" role="img" aria-label="Vue en volume de la salle de bain, avec la zone concernée en orange"></svg><p class="leg" id="leg" aria-live="polite"></p></div>
+<div><label class="filtre"><input type="checkbox" id="filtre"> Seulement les points à éclaircir</label>
+<table><thead><tr><th scope="col">CHF hors TVA</th><th scope="col"><button data-a="0">A</button></th><th scope="col"><button data-a="1">B</button></th><th scope="col"><button data-a="2">C</button></th></tr></thead><tbody id="tb"></tbody>
+<tfoot id="tf"></tfoot></table>
+<button class="go" id="go2">Préparer les questions</button></div></div></div></section>
+
+<section id="v-questions" hidden style="padding-bottom:0"><div class="w"><p class="fil">Achats › Offres reçues › Questions</p><h1>Les questions sont prêtes à relire</h1>
+<p class="sous">Décochez ce que vous savez déjà. Rien ne part tout seul : vous copiez, vous corrigez, vous envoyez.</p>
+<div class="qs" id="qs"></div></div>
+<div class="w" style="padding-bottom:44px"><button class="go" id="go3">Choisir et valider</button></div></section>
+
+<section id="v-validation" hidden style="padding-bottom:0"><div class="w"><p class="fil">Achats › Offres reçues › Validation</p><h1>Rien n'est écrit sans votre accord</h1><p class="sous"><b>Idée à l'étude.</b> La liaison avec votre logiciel de gestion n'existe pas encore : cette étape montre comment elle pourrait marcher.</p>
+<div class="flux"><div><h2>Serait lu dans votre logiciel</h2><ul><li>Fournisseurs, dans Contacts</li><li>Projet « Salle de bain », dans Projets</li><li>3 offres en PDF, dans les fichiers reçus</li></ul></div>
+<div><h2>Préparé ici</h2><ul><li>Le comparatif, position par position</li><li>5 positions à éclaircir, 6 points</li><li>Les questions, que vous envoyez vous-même</li></ul></div>
+<div id="ecr"></div></div>
+<div class="duo val"><div><h2>Quel fournisseur retenez-vous ?</h2><div class="chx" role="group" aria-label="Fournisseur retenu" id="chx"></div><p class="avis" id="avis" aria-live="polite"></p></div>
+<div><h2>Que faudrait-il y écrire ?</h2><label class="opt"><input type="checkbox" id="w-cmd"><span><b>Commande fournisseur</b><small id="d-cmd"></small></span></label><label class="opt"><input type="checkbox" id="w-doc"><span><b>Comparatif en PDF</b><small>Rangé dans vos fichiers, pour garder la trace du choix</small></span></label>
+<button class="go" id="ok">Valider et enregistrer</button><p class="res" id="res" aria-live="polite"></p></div></div></div>
+<div class="fin" style="margin-top:44px"><div class="w"><p>Le choix du fournisseur reste le vôtre.</p><small>L'outil aligne les offres et signale ce qui manque. Il ne connaît ni la qualité du travail, ni la confiance que vous avez dans un fournisseur.<br><br>Et chez vous, qu'est-ce qui vous retient le plus quand trois offres arrivent ? <a href="mailto:contact@cohadia.fr">contact@cohadia.fr</a></small></div></div></section>
+</main></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),N='ABC';
+const f=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'’');
+// cellule : [montant ou null, texte de l’offre, point à éclaircir, mot affiché, question]
+const P=[
+ {n:'Protection du chantier',z:'prot',c:[[350,'Installation et protection des accès'],[null,'Pose du carrelage, protections comprises','', 'Compris'],[280,'Protections, mise en place']]},
+ {n:"Dépose de l'ancien carrelage",z:'surf',c:[[1960,'Dépose carrelage existant, 28 m² à 70.–'],[1820,'Enlever ancien carrelage, 28 m² à 65.–'],[2100,'Dépose faïence et sol, 28 m² à 75.–']]},
+ {n:'Évacuation des gravats',z:'evac',c:[[420,'Évacuation et taxe de décharge'],[null,'','Aucune position pour ce travail','Absent',"L'évacuation des gravats et la taxe de décharge sont-elles comprises ? Sinon, à quel prix ?"],[380,'Évacuation des déchets']]},
+ {n:'Remise à plat des supports',z:'sol',c:[[616,'Ragréage et lissage, 28 m² à 22.–'],[560,'Lissage des fonds, 28 m² à 20.–'],[null,'Reprise des supports : en régie, 95.–/h',"Prix à l'heure, sans nombre d'heures ni plafond",'Flou',"La reprise des supports est en régie. Combien d'heures prévoyez-vous, et avec quel plafond ?"]]},
+ {n:'Étanchéité de la douche',z:'douche',c:[[675,'Étanchéité sous carrelage, 9 m² à 75.–'],[null,'','Aucune position pour ce travail','Absent',"L'étanchéité sous carrelage de la douche (9 m²) n'apparaît pas. Est-elle prévue, et à quel prix ?"],[720,'Natte d’étanchéité douche, 9 m² à 80.–']]},
+ {n:'Fourniture du carrelage',z:'joints',c:[[2015,'Grès cérame, 31 m² à 65.– (chutes comprises)'],[1344,'Carrelage, 28 m² à 48.–','28 m² à poser, 28 m² fournis : rien pour les chutes',"",'Vous fournissez 28 m² de carrelage pour 28 m² à poser. Les chutes sont-elles prévues ?'],[null,'Carrelage fourni par le client','Exclu de l’offre : à ajouter au budget','Exclu','Le carrelage est à la charge du client. Quelle quantité faut-il commander, chutes comprises ?']]},
+ {n:'Pose du carrelage',z:'surf',c:[[2660,'Pose collée, joints compris, 28 m² à 95.–'],[2464,'Pose du carrelage, protections comprises, 28 m² à 88.–'],[2744,'Pose sol et murs, 28 m² à 98.–']]},
+ {n:'Profilés et silicone',z:'prof',c:[[340,'Profilés de finition et silicone'],[290,'Finitions, silicone'],[360,'Profilés inox et joints souples']]},
+ {n:'Niche dans la douche',z:'niche',c:[[null,'','Aucune position pour ce travail','Absent',"La niche de la douche n'apparaît pas dans l'offre. Pouvez-vous la chiffrer ?"],[350,'Niche de douche'],[420,'Création niche carrelée']]}
+];
+const T=[0,1,2].map(a=>P.reduce((s,p)=>s+(p.c[a][0]||0),0));
+const communs=P.filter(p=>p.c.every(c=>c[0]!=null&&!c[2]));
+const M=[0,1,2].map(a=>communs.reduce((s,p)=>s+p.c[a][0],0));
+const cond=[['Acompte','30 %','50 %','30 %'],['Durée','8 jours','6 jours','9 jours']];
+let E={c:null,w:{cmd:true,doc:true},fait:false,o:0,v:'devis',m:0,p:4,a:null,f:false,off:{}};
+
+// devis reçus
+const brut=n=>(Math.round(n*1.081*20)/20).toFixed(2).replace(/\B(?=(\d{3})+\.)/,'’'),ttc=brut(T[2]);
+const tete=[['Artisan A','Offre détaillée, salle de bain'],['Artisan B','Votre salle de bain'],['ARTISAN C','OFFRE CARRELAGE / SDB']];
+const ordre=[[0,1,2,3,4,5,6,7],[1,3,5,6,8,7],[1,2,0,4,6,3,8,7,5]];
+const papier=a=>`<article class="${'abc'[a]}"><h3>${tete[a][0]}</h3><small>${tete[a][1]}</small><ul>${ordre[a].map(i=>{const c=P[i].c[a];return `<li><span>${c[1]}</span><b>${c[0]!=null?f(c[0])+'.–':''}</b></li>`}).join('')}</ul><small>Acompte ${cond[0][a+1]}, durée ${cond[1][a+1]}${a==2?', lignes hors TVA':''}</small><div class="tot"><span>${a==2?'Total TTC (TVA 8,1 %)':'Total hors TVA'}</span><span>${a==2?ttc:f(T[a])+'.–'}</span></div></article>`;
+const ref=[['2027-014','08.01.2027'],['58','11.01.2027'],['C-1102','12.01.2027']];
+const nb=a=>P.filter(p=>p.c[a][2]).length;
+function offres(){
+ $('lst').innerHTML=[0,1,2].map(a=>`<tr class="${E.o===a?'sel':''}" data-o="${a}"><td class="gd">${ref[a][1]}</td><td class="gd">${ref[a][0]}</td><td><span class="st">${nb(a)} à éclaircir</span></td><th scope="row"><button id="o${a}" aria-pressed="${E.o===a}">Artisan ${N[a]}<small class="pt2">${ref[a][1]}</small></button></th><td class="gd">Carrelage</td><td>${f(T[a])}.00</td><td class="gd">${brut(T[a])}</td></tr>`).join('');
+ const a=E.o;$('pap').innerHTML=papier(a);
+ $('pos').innerHTML=ordre[a].map((i,k)=>{const c=P[i].c[a],q=c[1].match(/(\d+) m² à (\d+)/),h=/en régie/.test(c[1]);return `<tr class="${c[2]?'al':''}"><td>${k+1}</td><th scope="row">${P[i].n}</th><td>${q?q[1]+' m²':h?'? h':c[0]!=null?'forfait':'–'}</td><td>${q?q[2]+'.–':h?'95.–':'–'}</td><td>${c[0]!=null?f(c[0]):c[3]}</td></tr>`}).join('');
+ const m=P.filter(p=>p.c[a][3]==='Absent');
+ $('pied').innerHTML=`<b>Total hors TVA : ${f(T[a])} CHF.</b> ${m.length?`Sans position : ${m.map(p=>p.n[0].toLowerCase()+p.n.slice(1)).join(', ')}.`:'Tous les travaux du lot sont cités.'}`;
+}
+$('lst').onclick=x=>{const t=x.target.closest('tr');if(t){E.o=+t.dataset.o;offres();$('o'+E.o).focus({preventScroll:true})}};
+
+// vue en volume : x le long du mur du fond, y vers nous, z hauteur (mètres)
+const S=127,pt=(x,y,z)=>[(268+(x-y)*.866*S).toFixed(1),(312+(x+y)*.5*S-z*S*.98).toFixed(1)].join();
+const poly=(l,x='')=>`<polygon points="${l.map(q=>pt(...q)).join(' ')}" ${x}/>`,lin=(a,b)=>`M${pt(...a)}L${pt(...b)}`;
+const X=3,Y=2,H=2.4,dx=1.6,dy=1.2;
+const F=[[0,0,0],[X,0,0],[X,Y,0],[0,Y,0]],W1=[[0,0,0],[X,0,0],[X,0,H],[0,0,H]],W2=[[0,0,0],[0,Y,0],[0,Y,H],[0,0,H]];
+let jt='';for(let i=1;i<10;i++){const x=i*.3;jt+=lin([x,0,0],[x,0,H])+lin([x,0,0],[x,Y,0])}
+for(let i=1;i<7;i++){const y=i*.3;jt+=lin([0,y,0],[0,y,H])+lin([0,y,0],[X,y,0])}
+for(let i=1;i<4;i++){const z=i*.6;jt+=lin([0,0,z],[X,0,z])+lin([0,0,z],[0,Y,z])}
+const box=(x,y,z,l,p,h,c)=>poly([[x,y,z+h],[x+l,y,z+h],[x+l,y+p,z+h],[x,y+p,z+h]],c[0])+poly([[x,y+p,z],[x+l,y+p,z],[x+l,y+p,z+h],[x,y+p,z+h]],c[1])+poly([[x+l,y,z],[x+l,y+p,z],[x+l,y+p,z+h],[x+l,y,z+h]],c[2]);
+const st='stroke="var(--ink)" stroke-width="1.500" stroke-linejoin="round"',neuf=c=>`fill="var(--${c})" ${st}`,zo=k=>`class="z" data-z="${k}"`;
+const ni=[[.55,0,1.1],[1.15,0,1.1],[1.15,0,1.45],[.55,0,1.45]];
+const e=.13;
+$('axo').innerHTML=
+ poly([[0,Y,0],[X,Y,0],[X,Y,-e],[0,Y,-e]],neuf('mur2'))+poly([[X,0,0],[X,Y,0],[X,Y,-e],[X,0,-e]],neuf('sol'))+
+ poly(W1,neuf('mur'))+poly(W2,neuf('mur2'))+poly(F,neuf('sol'))+
+ `<path d="${jt}" stroke="var(--joint)" stroke-width="1.200" fill="none"/>`+
+ [F,W1,W2].map(q=>poly(q,zo('surf'))).join('')+
+ poly(F,zo('sol')+' ')+poly([[0,Y,0],[X,Y,0],[X,Y,-e],[0,Y,-e]],zo('sol'))+poly([[X,0,0],[X,Y,0],[X,Y,-e],[X,0,-e]],zo('sol'))+
+ `<path d="${jt}" class="z lin" data-z="joints" style="--w:1"/>`+
+ poly([[1.75,.75,0],[X,.75,0],[X,Y,0],[1.75,Y,0]],zo('prot'))+
+ poly([[0,0,0],[dx,0,0],[dx,dy,0],[0,dy,0]],zo('douche'))+poly([[0,0,0],[dx,0,0],[dx,0,H],[0,0,H]],zo('douche'))+poly([[0,0,0],[0,dy,0],[0,dy,H],[0,0,H]],zo('douche'))+
+ poly(ni,neuf('sol'))+poly([[.55,0,1.45],[1.15,0,1.45],[1.09,0,1.39],[.61,0,1.39]],'fill="var(--mut)"')+poly(ni,zo('niche'))+
+ // pommeau, meuble vasque et miroir
+ `<path d="${lin([0,.6,.95],[0,.6,2.05])}L${pt(.35,.6,2.05)}" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="${pt(.35,.6,2.02).split(',')[0]}" cy="${pt(.35,.6,2.02).split(',')[1]}" rx="19" ry="8" fill="var(--ink)"/>`+
+ poly([[1.95,0,1.15],[2.8,0,1.15],[2.8,0,2],[1.95,0,2]],'fill="light-dark(#BFD0DC,#6B879E)" '+st)+
+ box(1.85,0,.42,1.05,.46,.4,[neuf('mur'),'fill="#51606E" '+st,'fill="#3D4B59" '+st])+
+ `<ellipse cx="${pt(2.37,.23,.83).split(',')[0]}" cy="${pt(2.37,.23,.83).split(',')[1]}" rx="35" ry="16" fill="var(--mur2)" ${st}/>`+
+ // paroi de verre
+ poly([[dx,0,0],[dx,dy,0],[dx,dy,2],[dx,0,2]],'fill="#8FB4CC" fill-opacity=".22" stroke="var(--mut)" stroke-width="1.500"')+
+ `<path d="${lin([dx,0,0],[dx,dy,0])}${lin([dx,dy,0],[0,dy,0])}${lin([0,0,0],[0,0,H])}${lin([0,0,0],[X,0,0])}${lin([0,0,0],[0,Y,0])}${lin([X,0,0],[X,0,H])}${lin([0,Y,0],[0,Y,H])}" class="z lin" data-z="prof" stroke-linecap="round"/>`+
+ // sac de gravats
+ `<g data-g="evac" opacity="0">${box(2.05,1.2,0,.55,.55,.5,['fill="#6B5B4B" '+st,'fill="#F58440" '+st,'fill="#D96A22" '+st])}<path d="M${pt(2.1,1.5,.5)}L${pt(2.2,1.3,.72)}L${pt(2.35,1.4,.62)}L${pt(2.45,1.35,.75)}L${pt(2.58,1.55,.5)}L${pt(2.4,1.72,.5)}Z" fill="var(--sol)" ${st}/></g>`+
+ poly(F,'class="hit" data-h="3" fill="transparent"')+poly([[0,0,0],[dx,0,0],[dx,0,H],[0,0,H]],'class="hit" data-h="4" fill="transparent"')+poly([[0,0,0],[0,dy,0],[0,dy,H],[0,0,H]],'class="hit" data-h="4" fill="transparent"')+poly(ni,'class="hit" data-h="8" fill="transparent"');
+
+const pts=a=>P.map((p,i)=>[p,i]).filter(([p])=>p.c[a][2]);
+const nom=n=>n[0].toLowerCase()+n.slice(1);
+function vue(){
+ const zs=E.a!=null?pts(E.a).map(([p])=>p.z):E.p!=null?[P[E.p].z]:[];
+ $('axo').querySelectorAll('.z').forEach(z=>z.classList.toggle('on',zs.includes(z.dataset.z)));
+ $('axo').querySelector('[data-g]').setAttribute('opacity',zs.includes('evac')?1:0);
+ $('leg').innerHTML=E.a!=null?`<span><b>À éclaircir chez ${N[E.a]} :</b> ${pts(E.a).map(([p])=>nom(p.n)).join(', ')}</span>`:E.p!=null?`<b>${P[E.p].n}</b>`:'<span>Touchez une position, ou une lettre du tableau</span>';
+}
+function table(){
+ const cel=c=>`<td class="${c[2]?'al':c[0]==null?'inc':''}"><span>${c[0]!=null?f(c[0]):c[3]}</span></td>`;
+ $('tb').innerHTML=P.map((p,i)=>E.f&&!p.c.some(c=>c[2])?'':`<tr class="${E.p===i?'sel':''}"><th scope="row"><button class="pt" id="p${i}" data-p="${i}" aria-expanded="${E.p===i}">${p.n}</button></th>${p.c.map(cel).join('')}</tr>${E.p===i?`<tr class="det"><td colspan="4"><ul>${p.c.map((c,a)=>`<li><b>${N[a]}</b><span>${c[1]?`« ${c[1]} »`:''}${c[2]?`<em>${c[2]}</em>`:''}</span></li>`).join('')}</ul></td></tr>`:''}`).join('');
+ document.querySelectorAll('thead [data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===E.a));
+}
+function barres(){
+ const v=E.m?M:T,max=Math.max(...T);
+ v.forEach((n,a)=>{$('b'+a).style.width=n/max*100+'%';$('t'+a).textContent=f(n)});
+ const g=Math.max(...v)-Math.min(...v);
+ $('ecart').innerHTML=E.m?`<b>${f(g)} CHF</b> d'écart sur les ${communs.length} positions que les trois ont chiffrés : ${communs.map(p=>nom(p.n)).join(', ')}. Seule nuance : chez B, la pose comprend les protections. Le reste n'est pas encore comparable.`:`<b>${f(g)} CHF</b> d'écart entre le plus haut et le plus bas, tous ramenés hors TVA. Mais ces totaux ne couvrent pas le même travail.`;
+ [0,1].forEach(i=>$('s'+i).setAttribute('aria-pressed',i===E.m));
+}
+const qsde=a=>pts(a).filter(([,i])=>!E.off[a+'-'+i]).map(([p])=>p.c[a][4]);
+const texte=a=>{const q=qsde(a);return q.length?`Bonjour,\n\nMerci pour votre offre de carrelage pour la salle de bain. Avant de comparer les offres, ${q.length>1?`j'ai ${q.length} questions`:"j'ai une question"} :\n\n${q.map(x=>'• '+x).join('\n')}\n\nMerci d'avance et bonne journée.`:"Aucune question retenue pour ce fournisseur."};
+$('qs').innerHTML=[0,1,2].map(a=>`<article><div class="tt"><h2>Artisan ${N[a]}</h2><span class="st">Ébauche</span></div>${pts(a).map(([p,i])=>`<label><input type="checkbox" checked id="q${a}-${i}" data-q="${a}-${i}"><span>${p.n}</span></label>`).join('')}<p class="msg" id="m${a}"></p><button class="cop" id="c${a}" data-c="${a}">Copier le message</button></article>`).join('');
+function questions(){[0,1,2].forEach(a=>{$('m'+a).textContent=texte(a);$('c'+a).disabled=!qsde(a).length});document.querySelectorAll('[data-q]').forEach(c=>c.checked=!E.off[c.dataset.q])}
+$('bars').innerHTML=[0,1,2].map(a=>`<div class="bar"><b>${N[a]}</b><div><i id="b${a}"></i></div><span id="t${a}"></span></div>`).join('');
+$('tf').innerHTML=`<tr><th scope="row">Total annoncé</th>${T.map(n=>`<td>${f(n)}</td>`).join('')}</tr>`+cond.map(c=>`<tr><th scope="row">${c[0]}</th>${c.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+function valider(){
+ const c=E.c,n=c!=null?nb(c):0,pc=c!=null?P.filter(p=>p.c[c][0]!=null).length:0,rien=c==null||!(E.w.cmd||E.w.doc);
+ $('chx').innerHTML=[0,1,2].map(a=>`<button id="ch${a}" data-c2="${a}" aria-pressed="${c===a}"><b>Artisan ${N[a]}</b><span>${f(T[a])} CHF</span><small>${nb(a)} à éclaircir</small></button>`).join('');
+ $('avis').textContent=c==null?'Aucun choix n\'est proposé d\'avance.':`Il reste ${n>1?n+' points':'un point'} à éclaircir avec l'artisan ${N[c]}. La commande ne reprendrait que les ${pc} positions chiffrées.`;
+ $('d-cmd').textContent=c==null?'Choisissez d\'abord un fournisseur':`Artisan ${N[c]}, projet « Salle de bain », ${pc} positions, ${f(T[c])} CHF hors TVA`;
+ ['cmd','doc'].forEach(k=>$('w-'+k).checked=E.w[k]);
+ $('ok').disabled=rien||E.fait;
+ $('ok').textContent=E.fait?'Validé':'Valider et enregistrer';
+ const l=[E.w.cmd&&'La commande fournisseur',E.w.doc&&'Le comparatif en PDF'].filter(Boolean);
+ $('res').textContent=E.fait?`Simulation. Dans la vraie version, ceci serait maintenant dans votre logiciel : ${l.map(x=>x[0].toLowerCase()+x.slice(1)).join(' et ')}. Rien ne partirait chez l'artisan.`:'';
+ $('ecr').className=E.fait?'fait':'';
+ $('ecr').innerHTML=`<h2>Serait écrit après votre accord</h2><ul>${(l.length?l:['Rien de coché']).map(x=>`<li>${x}</li>`).join('')}</ul><span class="st">${E.fait?'Validé (simulation)':'En attente de vous'}</span>`;
+}
+$('chx').onclick=x=>{const b=x.target.closest('[data-c2]');if(b){E.c=+b.dataset.c2;E.fait=false;valider();$('ch'+E.c).focus({preventScroll:true})}};
+['cmd','doc'].forEach(k=>$('w-'+k).onchange=x=>{E.w={...E.w,[k]:x.target.checked};E.fait=false;valider()});
+$('ok').onclick=()=>{E.fait=true;valider()};
+function pages(){['devis','comparatif','questions','validation'].forEach(v=>{$('v-'+v).hidden=v!==E.v;$('n-'+v).setAttribute('aria-current',v===E.v)})}
+const tout=()=>{pages();valider();offres();barres();table();vue();questions();$('filtre').checked=E.f};
+const va=v=>{if(location.hash.slice(1)!==v)location.hash=v;E.v=v;pages();scrollTo(0,0)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>va(b.dataset.v));
+$('go1').onclick=()=>va('comparatif');$('go3').onclick=()=>va('validation');$('go2').onclick=()=>va('questions');
+[0,1].forEach(i=>$('s'+i).onclick=()=>{E.m=i;barres()});
+$('filtre').onchange=x=>{E.f=x.target.checked;if(E.f&&E.p!=null&&!P[E.p].c.some(c=>c[2]))E.p=null;table();vue()};
+const poste=i=>{E.p=E.p===i&&E.a==null?null:i;E.a=null;table();vue();$('p'+i)?.focus({preventScroll:true})};
+$('tb').onclick=x=>{const r=x.target.closest('tr:not(.det)');if(r)poste(+r.querySelector('[data-p]').dataset.p)};
+document.querySelectorAll('thead [data-a]').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;E.a=E.a===a?null:a;E.p=null;table();vue()});
+$('axo').onclick=x=>{const h=x.target.dataset.h;if(h!=null&&!(E.p===+h&&E.a==null))poste(+h)};
+document.querySelectorAll('[data-q]').forEach(c=>c.onchange=()=>{E.off[c.dataset.q]=!c.checked;questions()});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(texte(+b.dataset.c))}catch{ok=false;getSelection().selectAllChildren($('m'+b.dataset.c))}b.textContent=ok?'Message copié':'Texte sélectionné, copiez-le';setTimeout(()=>b.textContent='Copier le message',2200)});
+const lire=()=>{const h=location.hash.slice(1);E.v=['devis','comparatif','questions','validation'].includes(h)?h:'devis'};
+addEventListener('hashchange',()=>{lire();pages();scrollTo(0,0)});
+if(location.hash)lire();tout();
+}
+</script></body></html>
