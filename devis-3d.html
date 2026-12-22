@@ -3,7 +3,7 @@
 <title>Un devis en 3D, exemple fictif | Cohadia Consulting</title>
 <meta name="description" content="Exemple fictif : touchez une ligne du devis, la surface concernée s'allume dans l'appartement en 3D."><meta name="theme-color" content="#1D2B3A"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<style>@font-face{font-family:Outfit;src:url(polices/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}</style>
 <style>
 :root{color-scheme:dark;--bg:#131f2b;--pan:#1D2B3A;--line:#3D5165;--ink:#fff;--mut:#B7C4D0;--gold:#F58440;--br:#c9692f}
 *{box-sizing:border-box;min-width:0}
@@ -115,7 +115,7 @@ function panel(){
   if(S.tab=="piece"){const it=(ONE?inF(0).map(z=>[ZONES[z][1],zsum(z),`data-zone="${z}"`]):FLOORS.map((n,i)=>[n,fsum(i),`data-floor="${i}"`]).reverse()).concat(inF(-1).map(z=>[ZONES[z][1],zsum(z),`data-zone="${z}"`])).filter(x=>x[1]),m=Math.max(...it.map(x=>x[1]));h+=it.map(x=>row(x[0],"",x[1],m,x[2])).join("")}
   else{const g=Object.keys(GROUPS).map(k=>[k,sum(L.filter(l=>l.g==k))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);h+=g.map(([k,t])=>row(GROUPS[k][0],"",t,g[0][1],`data-group="${k}"`)).join("")}
   const ttc=S.variant?VAR.ttc:M.ttc;
-  h+=varBtn()+(ttc==null?"":`<dl><dt>Total hors taxes</dt><dd>${f(T)}</dd><dt>TVA ${String(M.tva).replace(".",",")} %</dt><dd>${f(ttc-T)}</dd><dt class="big">Total TTC</dt><dd class="big">${f(ttc)} ${CUR}</dd></dl>`)+`<p class="note">${M.note}</p><div class="contact"><b>Et pour vos devis ?</b><p>Dites-moi votre métier. On regarde ensemble si ça vous serait utile.</p><a href="mailto:contact@cohadia.fr?subject=Devis%20en%203D">contact@cohadia.fr</a></div>`;
+  h+=varBtn()+(ttc==null?"":`<dl><dt>Total hors taxes</dt><dd>${f(T)}</dd><dt>TVA ${String(M.tva).replace(".",",")} %</dt><dd>${f(ttc-T)}</dd><dt class="big">Total TTC</dt><dd class="big">${f(ttc)} ${CUR}</dd></dl>`)+`<p class="note">${M.note}</p><div class="contact"><b>Et pour vos devis ?</b><p>Dites-moi votre métier. On regarde ensemble si ça vous serait utile.</p><a href="mailto:contact@cohadia.fr?subject=Devis%20en%203D">contact@cohadia.fr</a></div><p class="note"><a href="mentions-legales.html" target="_top" style="color:inherit;display:inline-block;padding:10px 0">Mentions légales</a></p>`;
  }
  $("pan").innerHTML=h;
  $("totl").textContent="euros hors taxes"+(S.variant?", variante":"");
