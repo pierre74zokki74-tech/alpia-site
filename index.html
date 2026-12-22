@@ -115,6 +115,24 @@
   .liste h3 { font-size: clamp(23px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; }
   .liste p { color: var(--gris); }
 
+  /* Temps des équipes */
+  .temps { background: var(--nuit); color: #fff; }
+  .temps .chapo { color: var(--brume); }
+  .temps ul { margin-top: 56px; border-bottom: 1px solid var(--ligne-nuit); }
+  .temps li { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--ligne-nuit); }
+  .temps span { color: var(--feu); font-weight: 500; }
+  .temps li p { color: var(--brume); text-decoration: line-through; text-decoration-color: var(--feu); text-decoration-thickness: 1.5px; }
+  .temps h3 { font-size: clamp(25px, 2.9vw, 36px); font-weight: 600; line-height: 1.12; }
+  .temps .note { color: var(--brume); font-size: 16px; margin-top: 24px; max-width: 62ch; }
+
+  /* Données */
+  .donnees { background: var(--pierre); }
+  .donnees .w { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(36px, 6vw, 90px); align-items: start; }
+  .donnees ul { border-bottom: 1px solid #C5CCD3; }
+  .donnees li { padding: 24px 0; border-top: 1px solid #C5CCD3; }
+  .donnees h3 { font-size: clamp(22px, 2.1vw, 27px); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
+  .donnees li p { color: var(--gris); margin-top: 6px; max-width: 54ch; }
+
   /* Tailles d'entreprise */
   .titre-tailles { font-size: clamp(30px, 3.8vw, 46px); font-weight: 700; margin-top: clamp(64px, 8vw, 104px); }
   .tailles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
@@ -205,9 +223,9 @@
   @media (max-width: 960px) {
     .nav nav a:not(.btn) { display: none; }
     .hero { padding: 112px 0 60px; }
-    .hero .w, .calcul .w, .volume .w, .demi .duo { grid-template-columns: minmax(0, 1fr); }
+    .hero .w, .calcul .w, .volume .w, .donnees .w, .demi .duo { grid-template-columns: minmax(0, 1fr); }
     .hero .chapo { max-width: 44ch; }
-    .liste li { grid-template-columns: 1fr; gap: 8px; }
+    .liste li, .temps li { grid-template-columns: 1fr; gap: 8px; }
     .etape.phare { grid-area: auto / 1 / auto / -1; }
     .parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -237,6 +255,7 @@
     <nav aria-label="Navigation principale">
       <a href="#metiers">Métiers</a>
       <a href="#offre">Demi-journée offerte</a>
+      <a href="#donnees">Vos données</a>
       <a href="#suivi">Suivi</a>
       <a href="#fondateur">D'ici</a>
       <a class="btn" href="tel:+33695732618">Appeler</a>
@@ -293,10 +312,24 @@
     </div>
   </section>
 
+  <section class="temps" id="temps">
+    <div class="w">
+      <h2 class="r">Du temps rendu à vos équipes.</h2>
+      <p class="chapo r">L'IA prépare le répétitif. Vos employés se consacrent à ce qu'ils font mieux qu'elle.</p>
+      <ul>
+        <li class="r"><span>Au bureau</span><p>Recopier les mêmes informations d'un document à l'autre</p><h3>Du temps pour rappeler les clients</h3></li>
+        <li class="r"><span>Sur le terrain</span><p>Refaire les devis et les rapports le soir</p><h3>Des soirées à soi</h3></li>
+        <li class="r"><span>À l'accueil</span><p>Répondre dix fois à la même question</p><h3>De l'attention pour la personne en face</h3></li>
+        <li class="r"><span>À la direction</span><p>Chercher où en est chaque dossier</p><h3>Du recul pour décider</h3></li>
+      </ul>
+      <p class="note r">Le temps gagné dépend de votre activité. On regarde ensemble combien de temps prend une tâche avant, puis après.</p>
+    </div>
+  </section>
+
   <section id="metiers">
     <div class="w">
-      <h2 class="r">Fait pour votre métier.</h2>
-      <p class="chapo r">Du commerce de quartier à la PME industrielle, on part de ce qui vous prend du temps chaque semaine. Votre métier n'est pas dans la liste ? Parlons-en quand même.</p>
+      <h2 class="r">Quel que soit votre métier.</h2>
+      <p class="chapo r">Cohadia est polyvalente. Commerce, atelier, bureau ou mairie : chacun a ses tâches qui reviennent chaque semaine, et on part des vôtres. Votre métier n'est pas dans la liste ? Parlons-en quand même.</p>
       <ul class="liste">
         <li class="r"><span>Industrie, décolletage</span><h3>Des demandes de prix prêtes à chiffrer.</h3><p>Les informations sont extraites des mails et des plans, ce qui manque est signalé, et vos équipes apprennent à utiliser l'IA en sécurité.</p></li>
         <li class="r"><span>Artisan du bâtiment</span><h3>Du chantier au devis, sans ressaisie.</h3><p>Le devis est préparé à partir de vos notes vocales. Les factures impayées sont relancées poliment, à la bonne date.</p></li>
@@ -359,12 +392,28 @@
     </div>
   </section>
 
+  <section class="donnees" id="donnees">
+    <div class="w">
+      <div>
+        <h2 class="r">Vos données restent les vôtres.</h2>
+        <p class="chapo r">La sécurité se règle avant d'installer quoi que ce soit, pas après.</p>
+      </div>
+      <ul>
+        <li class="r"><h3>Des comptes à votre nom</h3><p>Les outils sont ouverts à votre nom. Si on arrête de travailler ensemble, vous gardez vos comptes et vos données.</p></li>
+        <li class="r"><h3>Vos mots de passe, vous seul les tapez</h3><p>Je ne vous les demande jamais, ni par message, ni par téléphone.</p></li>
+        <li class="r"><h3>Le strict nécessaire</h3><p>L'outil n'a accès qu'aux dossiers utiles à la tâche. On choisit ensemble lesquels, et où ils sont stockés.</p></li>
+        <li class="r"><h3>Pas d'entraînement avec vos échanges</h3><p>Je coupe l'option qui permet à l'outil d'IA d'apprendre à partir de vos données.</p></li>
+        <li class="r"><h3>Une personne valide toujours</h3><p>Aucun message, devis ou document ne part sans l'accord de quelqu'un chez vous.</p></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="regles">
     <div class="w">
-      <h2 class="r">Vous gardez la main.</h2>
+      <h2 class="r">Chez Cohadia, le client est roi.</h2>
       <div class="grille">
-        <div class="r"><h3>Rien ne part sans votre accord.</h3><p>L'outil prépare. Un prix, un devis ou une réponse sensible reste votre décision.</p></div>
-        <div class="r"><h3>Vos données, on en parle d'abord.</h3><p>On choisit ensemble ce qui est utilisé, et où c'est stocké, avant d'installer quoi que ce soit.</p></div>
+        <div class="r"><h3>Vous décidez.</h3><p>Les priorités, le rythme, et ce qu'on ne touche pas : c'est vous qui choisissez.</p></div>
+        <div class="r"><h3>On s'adapte à vous.</h3><p>L'outil suit votre façon de travailler, avec vos mots et vos documents. Pas l'inverse.</p></div>
         <div class="r"><h3>Le prix est connu avant de commencer.</h3><p>Toujours au forfait, jamais à l'heure.</p></div>
         <div class="r"><h3>Si un outil ne sert pas, on le retire.</h3><p>Je forme votre équipe et je reste joignable pour les réglages.</p></div>
       </div>
@@ -374,13 +423,13 @@
   <section class="tarifs" id="suivi">
     <div class="w">
       <h2 class="r">Je ne vous laisse pas seul avec un outil.</h2>
-      <p class="chapo r">Vos besoins changent, l'IA aussi. Le suivi mensuel garde vos outils réglés sur votre façon de travailler.</p>
+      <p class="chapo r">Vos besoins changent, l'IA aussi. Votre suivi est personnalisé : il part de votre entreprise, de vos équipes et de ce qui vous gêne ce mois-ci.</p>
       <div class="parcours">
         <div class="etape r"><h3>1. Diagnostic</h3><p>On repère les tâches qui vous coûtent le plus de temps. Vous savez par quoi commencer.</p></div>
         <div class="etape r"><h3>2. Installation</h3><p>Je mets l'outil en place, je le règle avec vous et je forme votre équipe.</p></div>
-        <div class="etape phare r"><h3>3. Suivi mensuel</h3><p>C'est là que le gain dure.</p>
+        <div class="etape phare r"><h3>3. Suivi mensuel sur mesure</h3><p>C'est là que le gain dure.</p>
           <ul>
-            <li><b>Un point chaque mois</b> sur ce qui marche et ce qui coince.</li>
+            <li><b>Un point avec vous chaque mois</b> sur ce qui marche et ce qui coince.</li>
             <li><b>Les réglages et corrections</b> quand vos documents ou vos habitudes changent.</li>
             <li><b>La tâche suivante</b> à alléger, quand la première tourne bien.</li>
             <li><b>Un seul interlocuteur</b>, local, qui connaît votre entreprise.</li>
