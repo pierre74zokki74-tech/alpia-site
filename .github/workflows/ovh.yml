@@ -42,12 +42,15 @@ jobs:
             cls -la www;
             bye"
           echo "fait=oui" >> "$GITHUB_OUTPUT"
-      - name: Contrôler chaque fichier servi par OVH
+      - name: Contrôler le site en ligne
         if: steps.envoi.outputs.fait == 'oui'
         run: |
           ko=0
           for f in $(git ls-files | grep -vE '^(\.|CNAME$|README\.md$)'); do
-            if curl -fsSL --max-time 30 --resolve "cohadia.fr:80:$IP" --resolve "cohadia.fr:443:$IP" "http://cohadia.fr/$f" | cmp -s - "$f"; then echo "ok  $f"; else echo "KO  $f"; ko=1; fi
+            if curl -fsS --max-time 30 --resolve "cohadia.fr:443:$IP" "https://cohadia.fr/$f" | cmp -s - "$f"; then echo "ok  $f"; else echo "KO  $f"; ko=1; fi
           done
-          curl -fsSL --resolve "cohadia.fr:80:$IP" --resolve "cohadia.fr:443:$IP" http://cohadia.fr/ | cmp -s - index.html && echo "ok  accueil" || { echo "KO  accueil"; ko=1; }
+          for u in https://cohadia.fr/ http://cohadia.fr/ http://www.cohadia.fr/ https://www.cohadia.fr/ http://cohadia.com/ http://www.cohadia.com/; do
+            r=$(curl -sSL --max-time 30 -o page -w '%{http_code} %{url_effective}' "$u") || true
+            if [ "$r" = "200 https://cohadia.fr/" ] && cmp -s page index.html; then echo "ok  $u"; else echo "KO  $u : $r"; ko=1; fi
+          done
           exit $ko

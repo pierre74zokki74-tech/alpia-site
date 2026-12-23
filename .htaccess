@@ -1,0 +1,6 @@
+# Une seule adresse : https://cohadia.fr (le dossier .well-known sert au certificat https)
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://cohadia.fr%{REQUEST_URI} [R=301,L]
