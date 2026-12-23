@@ -27,9 +27,13 @@ jobs:
             echo "::notice::Mot de passe OVH_FTP_PASSWORD pas encore enregistré : rien n'est envoyé."
             exit 0
           fi
+          # Retire un espace ou un retour à la ligne copié par erreur avec le mot de passe
+          LFTP_PASSWORD="$(printf '%s' "$LFTP_PASSWORD" | tr -d '[:space:]')"; export LFTP_PASSWORD
+          echo "::add-mask::$LFTP_PASSWORD"
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          mkdir -p ~/.ssh && ssh-keyscan -p 22 "$HOTE" > ~/.ssh/known_hosts 2>/dev/null
-          ssh-keygen -lf ~/.ssh/known_hosts
+          mkdir -p ~/.ssh && ssh-keyscan -t ed25519 "$HOTE" > ~/.ssh/known_hosts 2>/dev/null
+          # Refuse d'envoyer le mot de passe à un autre serveur que celui vu le 23 déc. 2026
+          ssh-keygen -lf ~/.ssh/known_hosts | grep -q 'SHA256:xhieLplnoEvvl7+a8sq8wLCh/bvOQvQFIVewi+fK2og' || { echo "::error::Serveur OVH non reconnu"; exit 1; }
           lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "
             set cmd:fail-exit yes;
             set net:max-retries 3;
