@@ -1,0 +1,49 @@
+# Copie la branche "ovh" sur l'hébergement OVH à chaque mise à jour, puis contrôle le résultat.
+name: Publier chez OVH
+on:
+  push:
+    branches: [ovh]
+permissions:
+  contents: read
+concurrency:
+  group: ovh
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HOTE: ftp.cluster129.hosting.ovh.net
+      UTILISATEUR: cohadii
+      IP: 51.91.236.255
+      LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Envoyer les fichiers
+        id: envoi
+        run: |
+          if [ -z "$LFTP_PASSWORD" ]; then
+            echo "::notice::Mot de passe OVH_FTP_PASSWORD pas encore enregistré : rien n'est envoyé."
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          mkdir -p ~/.ssh && ssh-keyscan -p 22 "$HOTE" > ~/.ssh/known_hosts 2>/dev/null
+          ssh-keygen -lf ~/.ssh/known_hosts
+          lftp --env-password -u "$UTILISATEUR" "sftp://$HOTE" -e "
+            set cmd:fail-exit yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror -R --verbose --no-perms -x '^\.git/' -x '^\.github/' -x '^CNAME$' -x '^README\.md$' . www;
+            cls -la www;
+            bye"
+          echo "fait=oui" >> "$GITHUB_OUTPUT"
+      - name: Contrôler chaque fichier servi par OVH
+        if: steps.envoi.outputs.fait == 'oui'
+        run: |
+          ko=0
+          for f in $(git ls-files | grep -vE '^(\.|CNAME$|README\.md$)'); do
+            if curl -fsSL --max-time 30 --resolve "cohadia.fr:80:$IP" --resolve "cohadia.fr:443:$IP" "http://cohadia.fr/$f" | cmp -s - "$f"; then echo "ok  $f"; else echo "KO  $f"; ko=1; fi
+          done
+          curl -fsSL --resolve "cohadia.fr:80:$IP" --resolve "cohadia.fr:443:$IP" http://cohadia.fr/ | cmp -s - index.html && echo "ok  accueil" || { echo "KO  accueil"; ko=1; }
+          exit $ko
